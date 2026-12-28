@@ -53,7 +53,7 @@ async function start() {
         return reply('hola... 💜\nperdón, es que me pongo nervioso... ¿cómo estás? 🐚')
       }
       if (low.includes('quien eres') || low.includes('quién eres') || low.includes('como te llamas')) {
-        return reply('yo soy Jooha... Jin Jooha... 💜\nTrabajo en el restaurante de mariscos... perdón si hablo bajito, es que soy penoso...')
+        return reply('yo soy Jooha... Jin Jooha...mucho gusto. 
       }
       return
     }
