@@ -1,4 +1,4 @@
- require('http').createServer((req,res)=>{res.end('Jooha-bot online 💜')}).listen(process.env.PORT || 3000)
+require('http').createServer((req,res)=>{res.end('Jooha-bot online 💜')}).listen(process.env.PORT || 3000)
    const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys')
 const pino = require('pino')
 let warnings = {}
@@ -6,7 +6,15 @@ let warnings = {}
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('session')
   const { version } = await fetchLatestBaileysVersion()
-  const sock = makeWASocket({ version, logger: pino({ level: 'silent' }), printQRInTerminal: true, auth: state, browser: ['Jooha-bot', 'Chrome', '1.0.0'] })
+  const sock = makeWASocket({ version, logger: pino({ level: 'silent' }), printQRInTerminal: false, auth: state, browser: ['Jooha-bot', 'Chrome', '1.0.0'] })
+
+  if (!sock.authState.creds.registered) {
+    const code = await sock.requestPairingCode('50578965530');
+    console.log('=== CODIGO DE VINCULACION JOOHA ===');
+    console.log(code);
+    console.log('====================================');
+  }
+
   sock.ev.on('creds.update', saveCreds)
   sock.ev.on('connection.update', (update) => {
     const { connection, lastDisconnect } = update
